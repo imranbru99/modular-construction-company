@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Libre Baskerville', ui-serif, Georgia, serif;
+    --color-alpine: #0b1f33;
+    --color-glacier: #148c8a;
+    --color-snow: #eef7f7;
+    --color-ink: #0a1620;
+    --color-ember: #e85d04;
+    --color-frost: #f4fbfb;
+}
+
+:root {
+    --brand-alpine: #0b1f33;
+    --brand-glacier: #148c8a;
+    --brand-snow: #eef7f7;
+    --brand-ink: #0a1620;
+    --brand-ember: #e85d04;
+    --brand-frost: #f4fbfb;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--brand-ink);
+    background:
+        radial-gradient(1100px 520px at 8% -8%, color-mix(in srgb, #148c8a 16%, transparent), transparent 58%),
+        radial-gradient(800px 480px at 100% 0%, color-mix(in srgb, #e85d04 10%, transparent), transparent 52%),
+        linear-gradient(180deg, #f4fbfb 0%, #eef7f7 50%, #f4fbfb 100%);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.font-display {
+    font-family: 'Libre Baskerville', serif;
+}
+
+.hero-pan {
+    animation: heroPan 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroPan {
+    from { transform: scale(1.04) translate3d(0, 0, 0); }
+    to { transform: scale(1.12) translate3d(-2.5%, -1.5%, 0); }
+}
+
+.fade-up {
+    animation: fadeUp 0.95s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.float-soft {
+    animation: floatSoft 5.5s ease-in-out infinite;
+}
+
+@keyframes floatSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
