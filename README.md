@@ -1,53 +1,89 @@
-# Spanlock Modular — Modular Construction Company Website + ERP + AI
+# Spanlock Modular
 
-Production-ready Laravel 13 + Filament 3 platform for **Spanlock Modular**, a Charlotte–Piedmont modular construction company. Includes a public marketing site, full ERP admin, AI chatbot/generators, and a seeded knowledge base.
+Full-stack business platform for a modular construction company company — public website, Filament admin ERP, knowledge base, and AI assistants in one Laravel app.
 
-## ✨ Features
-- 🏗️ Public landing site with hero, services, about, dashboard preview, and contact
-- 🛠️ Service detail pages for multifamily modules, classrooms, clinics, and commercial shells
-- 📚 Blog / knowledge base with seeded Piedmont modular construction content
-- 💬 Floating WhatsApp button + public AI chatbot (FAQ demo mode or live API)
-- 🧾 Filament ERP: customers, modular jobs, inventory, invoices, payments, appointments
-- 👥 Roles: Admin, Manager, Staff (Spatie Permission + role column)
-- 📊 Reports dashboard with stats widgets and charts
-- ⚙️ Company settings page + AI content / automation / troubleshooting assistants
-- 🌱 Realistic demo seeders for North Carolina SME operations
+## Features
 
-## 🧰 Tech Stack
-- Laravel 13
-- Filament 3
-- Livewire + Alpine.js + Tailwind CSS
-- MySQL or SQLite (demo)
-- OpenAI / Gemini config keys (optional; graceful FAQ fallback)
+### Public website
+- Marketing home with hero, services, about, and contact
+- Dedicated service pages for the modular construction company offer set
+- Blog / journal with seeded posts
+- Knowledge base (common issues, guides, admin notes, troubleshooting)
+- Contact form that saves leads to the database
+- Floating WhatsApp button
+- Public AI chatbot (FAQ-trained; live API when keys are set)
 
-## 🚀 Installation
+### Admin ERP (`/admin`)
+- Customers / clients
+- Jobs / projects / orders
+- Inventory & products
+- Invoices & payments
+- Appointments / scheduling
+- Roles: Admin, Manager, Staff (Spatie Permission)
+- Reports dashboard with stats and charts
+- Company settings
+- AI Studio: content drafts, automation ideas, troubleshooting help
+- Seeded demo data for a complete walkthrough
+
+### AI
+- Public chatbot widget
+- Admin content generator
+- Automation suggestions panel
+- Troubleshooting assistant
+- OpenAI or Gemini via HTTP — FAQ demo mode when keys are empty
+
+## Technology
+
+| Layer | Stack |
+|-------|--------|
+| Backend | Laravel 13, PHP 8.3+ |
+| Admin | Filament 3 |
+| UI | Livewire, Alpine.js, Tailwind CSS |
+| Auth / roles | Spatie Laravel Permission |
+| Database | MySQL or SQLite (local demo) |
+| AI | OpenAI / Gemini REST (`App\Services\AiService`) |
+| Tooling | Composer, Vite, Artisan |
+
+## Getting started
+
 ```bash
+git clone https://github.com/imranbru99/modular-construction-company.git
+cd modular-construction-company
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite   # if using SQLite
+# SQLite demo: create database/database.sqlite if needed
 php artisan migrate --seed
-npm install && npm run build
 php artisan serve
 ```
 
-Admin panel: `http://localhost:8000/admin`  
-Public site: `http://localhost:8000`
+| Surface | URL |
+|---------|-----|
+| Public site | http://localhost:8000 |
+| Admin | http://localhost:8000/admin |
 
 **Demo login:** `admin@example.com` / `password`
 
-## 🖼️ Screenshots / Visual Dashboard
+Optional in `.env`:
+
+```
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-1.5-flash
+```
+
+## Screenshots
+
 ![Spanlock modular building exterior](https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=80)
 
 ![Module set with crane](https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80)
 
 ![Modular commercial interior](https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80)
 
-## 🌐 Live Demo
-Placeholder — deploy to your preferred host (Forge, Vapor, shared PHP) and link here.
+## Live demo
 
-## 🔍 SEO-optimized repo description suggestion
-`Spanlock Modular — Laravel 13 + Filament 3 modular construction company website, ERP, AI chatbot, and knowledge base for Charlotte SMEs.`
+Deploy to Forge, Vapor, or any PHP 8.3+ host, then replace this section with your public URL.
 
 ---
 
